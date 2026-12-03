@@ -1,3 +1,7 @@
+## 1.3.1
+
+- Fixed the Android build on AGP 9 when the app sets `android.builtInKotlin=false`, as Flutter 3.50 templates do. The plugin now applies the Kotlin Gradle plugin in that case, so its Kotlin sources compile.
+
 ## 1.3.0
 
 - Added runtime tracking controls aligned with the native SDK:

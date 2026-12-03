@@ -26,8 +26,13 @@ allprojects {
 apply(plugin = "com.android.library")
 apply(plugin = "com.github.ben-manes.versions")
 
+// AGP 9 compiles Kotlin itself only when built-in Kotlin is on, which is its
+// default. Apps can turn it off with android.builtInKotlin=false (Flutter 3.50
+// templates do), and then the Kotlin plugin has to compile this module.
 val agpVersion: String = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION
-if (agpVersion.split(".")[0].toInt() < 9) {
+val builtInKotlin: Boolean =
+    providers.gradleProperty("android.builtInKotlin").orNull?.toBoolean() ?: true
+if (agpVersion.split(".")[0].toInt() < 9 || !builtInKotlin) {
     apply(plugin = "kotlin-android")
 }
 
